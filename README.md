@@ -59,7 +59,7 @@ What the table shows:
 
 - **Multi-hop** ("who is the manager of the person who leads the team that owns Nordlys Gold?") is solved only by the two patterns that use the knowledge graph: Graph RAG and Agentic RAG.
 - **Image** questions are solved only by Multimodal RAG, because only it indexes the charts.
-- **Abstain**: Corrective RAG and Self-RAG grade what they retrieve, so they say "I don't know" when asked about pet insurance; the others answer from the closest chunk about travel insurance.
+- **Abstain**: Corrective RAG and Self-RAG grade what they retrieve, so they say "I don't know" when asked about pet insurance; the others answer anyway, with unrelated facts from the nearest chunks (mortgage limits, refunds).
 - **No retrieval**: Self-RAG and Adaptive RAG notice that "What is 15% of 2000?" needs no documents.
 - **Cost**: the patterns that check themselves (Corrective, Self-RAG) use 7-8 LLM calls per question, against 1 for naive RAG.
 
