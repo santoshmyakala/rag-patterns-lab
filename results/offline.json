@@ -1,0 +1,2403 @@
+{
+ "naive": [
+  {
+   "id": "q01",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time. The rate history by quarter is shown in the chart savings-rate-history.png.",
+   "sources": [
+    "savings-accounts",
+    "app-release-notes",
+    "mortgages"
+   ],
+   "steps": [
+    "vector search top-4: savings-accounts#1, app-release-notes#1, savings-accounts#2, mortgages#2",
+    "generate answer from retrieved chunks"
+   ]
+  },
+  {
+   "id": "q02",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn. Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK.",
+   "sources": [
+    "savings-accounts",
+    "transfers",
+    "mortgages",
+    "cards"
+   ],
+   "steps": [
+    "vector search top-4: savings-accounts#2, transfers#0, mortgages#2, cards#0",
+    "generate answer from retrieved chunks"
+   ]
+  },
+  {
+   "id": "q03",
+   "type": "exact-term",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Nordlys Gold (product code NB-GOLD-495) is a credit card with an annual fee of 495 SEK. | Annual fee | 0 SEK | 495 SEK (waived above 60,000 SEK spend) | The annual fee is waived if you spend more than 60,000 SEK on the card in a calendar year.",
+   "sources": [
+    "cards",
+    "savings-accounts"
+   ],
+   "steps": [
+    "vector search top-4: cards#1, cards#3, savings-accounts#2, savings-accounts#1",
+    "generate answer from retrieved chunks"
+   ]
+  },
+  {
+   "id": "q04",
+   "type": "paraphrase",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "If your card is lost or stolen, freeze it immediately in the Nordlys app under Cards > Freeze card. Fraud and lost cards > Lost or stolen card Fraud and lost cards > Who handles fraud cases",
+   "sources": [
+    "fraud-and-lost-cards",
+    "cards"
+   ],
+   "steps": [
+    "vector search top-4: fraud-and-lost-cards#0, cards#2, fraud-and-lost-cards#2, fraud-and-lost-cards#1",
+    "generate answer from retrieved chunks"
+   ]
+  },
+  {
+   "id": "q05",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "SWIFT transfers to countries outside SEPA cost 150 SEK per transfer and take 2 to 4 banking days. SEPA transfers in euro to other EU and EEA countries are free and arrive the next banking day. The daily limit for international transfers in the app is 150,000 SEK.",
+   "sources": [
+    "transfers",
+    "app-release-notes"
+   ],
+   "steps": [
+    "vector search top-4: transfers#1, transfers#0, app-release-notes#1, app-release-notes#2",
+    "generate answer from retrieved chunks"
+   ]
+  },
+  {
+   "id": "q06",
+   "type": "table",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Foreign transaction fee on Nordlys Debit: 1.65% of the amount for purchases in another currency. Nordlys Gold has no foreign transaction fee (0%) and includes travel insurance. | Fee | Nordlys Debit | Nordlys Gold |",
+   "sources": [
+    "cards",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "vector search top-4: cards#0, cards#3, cards#1, fraud-and-lost-cards#1",
+    "generate answer from retrieved chunks"
+   ]
+  },
+  {
+   "id": "q07",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Refunds for unauthorised transactions are handled by the Fraud Operations team. Report an unauthorised transaction in the app within 13 months of the transaction date. Nordlys Bank refunds confirmed unauthorised transactions within 10 banking days.",
+   "sources": [
+    "fraud-and-lost-cards",
+    "organisation"
+   ],
+   "steps": [
+    "vector search top-4: fraud-and-lost-cards#2, fraud-and-lost-cards#1, organisation#1, organisation#0",
+    "generate answer from retrieved chunks"
+   ]
+  },
+  {
+   "id": "q08",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "cards",
+    "organisation"
+   ],
+   "steps": [
+    "vector search top-4: cards#1, cards#3, cards#2, organisation#0",
+    "generate answer from retrieved chunks"
+   ]
+  },
+  {
+   "id": "q09",
+   "type": "multi-part",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK. Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn.",
+   "sources": [
+    "savings-accounts",
+    "mortgages"
+   ],
+   "steps": [
+    "vector search top-4: savings-accounts#2, mortgages#2, savings-accounts#1, savings-accounts#0",
+    "generate answer from retrieved chunks"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time.",
+   "sources": [
+    "savings-accounts",
+    "app-release-notes"
+   ],
+   "steps": [
+    "vector search top-4: savings-accounts#1, app-release-notes#1, savings-accounts#2, savings-accounts#3",
+    "generate answer from retrieved chunks"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Average wait times per line are published monthly as a chart (support-wait-times.png). Nordlys app release notes > Version 5.2 (November 2026) Nordlys app release notes > Version 5.0 (June 2026)",
+   "sources": [
+    "support",
+    "app-release-notes"
+   ],
+   "steps": [
+    "vector search top-4: support#0, app-release-notes#0, support#1, app-release-notes#2",
+    "generate answer from retrieved chunks"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "no-retrieval",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 1,
+   "answer": "The remaining 15% must be paid as a cash deposit.",
+   "sources": [
+    "mortgages",
+    "app-release-notes"
+   ],
+   "steps": [
+    "vector search top-4: mortgages#0, app-release-notes#0, app-release-notes#2, app-release-notes#1",
+    "generate answer from retrieved chunks"
+   ]
+  },
+  {
+   "id": "q13",
+   "type": "out-of-scope",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 1,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "savings-accounts",
+    "fraud-and-lost-cards",
+    "mortgages",
+    "organisation"
+   ],
+   "steps": [
+    "vector search top-4: savings-accounts#0, fraud-and-lost-cards#1, mortgages#0, organisation#0",
+    "generate answer from retrieved chunks"
+   ]
+  },
+  {
+   "id": "q14",
+   "type": "out-of-scope",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 1,
+   "answer": "Nordlys Bank is a fictional bank used for this lab. Nordlys Bank lends up to 85% of the property value (loan-to-value, LTV). Nordlys Bank refunds confirmed unauthorised transactions within 10 banking days.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "fraud-and-lost-cards",
+    "cards"
+   ],
+   "steps": [
+    "vector search top-4: savings-accounts#0, mortgages#0, fraud-and-lost-cards#1, cards#1",
+    "generate answer from retrieved chunks"
+   ]
+  }
+ ],
+ "advanced": [
+  {
+   "id": "q01",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time. The rate history by quarter is shown in the chart savings-rate-history.png.",
+   "sources": [
+    "savings-accounts",
+    "mortgages"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 3 queries",
+    "retrieval: 3 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: savings-accounts#1, savings-accounts#2, mortgages#2",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q02",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn. Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "cards"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 3 queries",
+    "retrieval: 3 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: savings-accounts#2, mortgages#2, cards#0",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q03",
+   "type": "exact-term",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "Nordlys Gold (product code NB-GOLD-495) is a credit card with an annual fee of 495 SEK. | Annual fee | 0 SEK | 495 SEK (waived above 60,000 SEK spend) | The annual fee is waived if you spend more than 60,000 SEK on the card in a calendar year.",
+   "sources": [
+    "cards",
+    "savings-accounts"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 2 queries",
+    "retrieval: 2 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: cards#1, cards#3, savings-accounts#2",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q04",
+   "type": "paraphrase",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "If your card is lost or stolen, freeze it immediately in the Nordlys app under Cards > Freeze card. Fraud and lost cards > Lost or stolen card Added instant card freeze and unfreeze under Cards > Freeze card.",
+   "sources": [
+    "fraud-and-lost-cards",
+    "app-release-notes"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 3 queries",
+    "retrieval: 3 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: fraud-and-lost-cards#0, app-release-notes#0, fraud-and-lost-cards#2",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q05",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "SWIFT transfers to countries outside SEPA cost 150 SEK per transfer and take 2 to 4 banking days. SEPA transfers in euro to other EU and EEA countries are free and arrive the next banking day. The daily limit for international transfers in the app is 150,000 SEK.",
+   "sources": [
+    "transfers",
+    "app-release-notes"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 2 queries",
+    "retrieval: 2 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: transfers#1, transfers#0, app-release-notes#1",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q06",
+   "type": "table",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "Foreign transaction fee on Nordlys Debit: 1.65% of the amount for purchases in another currency. Nordlys Gold has no foreign transaction fee (0%) and includes travel insurance. | Fee | Nordlys Debit | Nordlys Gold |",
+   "sources": [
+    "cards"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 2 queries",
+    "retrieval: 2 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: cards#0, cards#3, cards#1",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q07",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "Refunds for unauthorised transactions are handled by the Fraud Operations team. Report an unauthorised transaction in the app within 13 months of the transaction date. Nordlys Bank refunds confirmed unauthorised transactions within 10 banking days.",
+   "sources": [
+    "fraud-and-lost-cards",
+    "organisation"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 3 queries",
+    "retrieval: 3 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: fraud-and-lost-cards#2, fraud-and-lost-cards#1, organisation#0",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q08",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "organisation",
+    "cards",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 3 queries",
+    "retrieval: 3 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: organisation#0, cards#2, fraud-and-lost-cards#1",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q09",
+   "type": "multi-part",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK. Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn.",
+   "sources": [
+    "savings-accounts",
+    "mortgages"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 3 queries",
+    "retrieval: 3 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: savings-accounts#2, mortgages#2, savings-accounts#1",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time.",
+   "sources": [
+    "savings-accounts",
+    "mortgages"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 3 queries",
+    "retrieval: 3 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: savings-accounts#1, savings-accounts#2, mortgages#2",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "Average wait times per line are published monthly as a chart (support-wait-times.png). Nordlys app release notes > Version 5.2 (November 2026)",
+   "sources": [
+    "support",
+    "app-release-notes"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 2 queries",
+    "retrieval: 2 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: support#0, app-release-notes#0, support#1",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "no-retrieval",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 4,
+   "answer": "The remaining 15% must be paid as a cash deposit.",
+   "sources": [
+    "mortgages",
+    "app-release-notes"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 1 queries",
+    "retrieval: 1 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: mortgages#0, app-release-notes#0, app-release-notes#2",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q13",
+   "type": "out-of-scope",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 4,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "savings-accounts",
+    "cards",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 3 queries",
+    "retrieval: 3 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: savings-accounts#0, cards#0, fraud-and-lost-cards#1",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q14",
+   "type": "out-of-scope",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 4,
+   "answer": "Nordlys Bank is a fictional bank used for this lab. Nordlys Bank lends up to 85% of the property value (loan-to-value, LTV). Nordlys Bank refunds confirmed unauthorised transactions within 10 banking days.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "pre-retrieval: rewrite + multi-query -> 2 queries",
+    "retrieval: 2 vector searches fused with RRF -> 8 candidates",
+    "post-retrieval: LLM rerank, keep top-3: savings-accounts#0, mortgages#0, fraud-and-lost-cards#1",
+    "generate answer"
+   ]
+  }
+ ],
+ "hybrid": [
+  {
+   "id": "q01",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time. The rate history by quarter is shown in the chart savings-rate-history.png.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "app-release-notes"
+   ],
+   "steps": [
+    "BM25 top-8: savings-accounts#1, mortgages#2, savings-accounts#2, app-release-notes#1 ...",
+    "vector top-8: savings-accounts#1, app-release-notes#1, savings-accounts#2, mortgages#2 ...",
+    "RRF fusion top-4: savings-accounts#1, mortgages#2, app-release-notes#1, savings-accounts#2",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q02",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn. Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "cards",
+    "transfers"
+   ],
+   "steps": [
+    "BM25 top-8: savings-accounts#2, mortgages#2, cards#0, transfers#1 ...",
+    "vector top-8: savings-accounts#2, transfers#0, mortgages#2, cards#0 ...",
+    "RRF fusion top-4: savings-accounts#2, mortgages#2, cards#0, transfers#1",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q03",
+   "type": "exact-term",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Nordlys Gold (product code NB-GOLD-495) is a credit card with an annual fee of 495 SEK. | Annual fee | 0 SEK | 495 SEK (waived above 60,000 SEK spend) | The annual fee is waived if you spend more than 60,000 SEK on the card in a calendar year.",
+   "sources": [
+    "cards",
+    "savings-accounts"
+   ],
+   "steps": [
+    "BM25 top-8: cards#1, cards#3, cards#0, savings-accounts#2 ...",
+    "vector top-8: cards#1, cards#3, savings-accounts#2, savings-accounts#1 ...",
+    "RRF fusion top-4: cards#1, cards#3, savings-accounts#2, savings-accounts#1",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q04",
+   "type": "paraphrase",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "If your card is lost or stolen, freeze it immediately in the Nordlys app under Cards > Freeze card. Fraud and lost cards > Lost or stolen card Fraud and lost cards > Who handles fraud cases",
+   "sources": [
+    "fraud-and-lost-cards",
+    "cards"
+   ],
+   "steps": [
+    "BM25 top-8: fraud-and-lost-cards#0, fraud-and-lost-cards#2, fraud-and-lost-cards#1, cards#2 ...",
+    "vector top-8: fraud-and-lost-cards#0, cards#2, fraud-and-lost-cards#2, fraud-and-lost-cards#1 ...",
+    "RRF fusion top-4: fraud-and-lost-cards#0, fraud-and-lost-cards#2, cards#2, fraud-and-lost-cards#1",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q05",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "SWIFT transfers to countries outside SEPA cost 150 SEK per transfer and take 2 to 4 banking days. SEPA transfers in euro to other EU and EEA countries are free and arrive the next banking day. The daily limit for international transfers in the app is 150,000 SEK.",
+   "sources": [
+    "transfers",
+    "app-release-notes",
+    "cards"
+   ],
+   "steps": [
+    "BM25 top-8: transfers#1, transfers#0, app-release-notes#1, cards#0 ...",
+    "vector top-8: transfers#1, transfers#0, app-release-notes#1, app-release-notes#2 ...",
+    "RRF fusion top-4: transfers#1, transfers#0, app-release-notes#1, cards#0",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q06",
+   "type": "table",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Foreign transaction fee on Nordlys Debit: 1.65% of the amount for purchases in another currency. Nordlys Gold has no foreign transaction fee (0%) and includes travel insurance. | Fee | Nordlys Debit | Nordlys Gold |",
+   "sources": [
+    "cards",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "BM25 top-8: cards#0, cards#3, cards#1, fraud-and-lost-cards#1 ...",
+    "vector top-8: cards#0, cards#3, cards#1, fraud-and-lost-cards#1 ...",
+    "RRF fusion top-4: cards#0, cards#3, cards#1, fraud-and-lost-cards#1",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q07",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Refunds for unauthorised transactions are handled by the Fraud Operations team. Report an unauthorised transaction in the app within 13 months of the transaction date. Nordlys Bank refunds confirmed unauthorised transactions within 10 banking days.",
+   "sources": [
+    "fraud-and-lost-cards",
+    "organisation"
+   ],
+   "steps": [
+    "BM25 top-8: fraud-and-lost-cards#2, fraud-and-lost-cards#1, organisation#1, organisation#0 ...",
+    "vector top-8: fraud-and-lost-cards#2, fraud-and-lost-cards#1, organisation#1, organisation#0 ...",
+    "RRF fusion top-4: fraud-and-lost-cards#2, fraud-and-lost-cards#1, organisation#1, organisation#0",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q08",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "cards",
+    "organisation"
+   ],
+   "steps": [
+    "BM25 top-8: cards#2, organisation#0, cards#1, cards#3 ...",
+    "vector top-8: cards#1, cards#3, cards#2, organisation#0 ...",
+    "RRF fusion top-4: cards#2, cards#1, organisation#0, cards#3",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q09",
+   "type": "multi-part",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK. Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn.",
+   "sources": [
+    "savings-accounts",
+    "mortgages"
+   ],
+   "steps": [
+    "BM25 top-8: savings-accounts#2, mortgages#2, savings-accounts#1, mortgages#0 ...",
+    "vector top-8: savings-accounts#2, mortgages#2, savings-accounts#1, savings-accounts#0 ...",
+    "RRF fusion top-4: savings-accounts#2, mortgages#2, savings-accounts#1, mortgages#0",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time.",
+   "sources": [
+    "savings-accounts",
+    "app-release-notes",
+    "mortgages"
+   ],
+   "steps": [
+    "BM25 top-8: savings-accounts#1, mortgages#2, savings-accounts#2, app-release-notes#1 ...",
+    "vector top-8: savings-accounts#1, app-release-notes#1, savings-accounts#2, savings-accounts#3 ...",
+    "RRF fusion top-4: savings-accounts#1, app-release-notes#1, savings-accounts#2, mortgages#2",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Average wait times per line are published monthly as a chart (support-wait-times.png). Nordlys app release notes > Version 5.2 (November 2026) Nordlys app release notes > Version 5.0 (June 2026)",
+   "sources": [
+    "support",
+    "app-release-notes"
+   ],
+   "steps": [
+    "BM25 top-8: support#0, app-release-notes#0, support#1, app-release-notes#2 ...",
+    "vector top-8: support#0, app-release-notes#0, support#1, app-release-notes#2 ...",
+    "RRF fusion top-4: support#0, app-release-notes#0, support#1, app-release-notes#2",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "no-retrieval",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 1,
+   "answer": "The remaining 15% must be paid as a cash deposit.",
+   "sources": [
+    "mortgages",
+    "app-release-notes"
+   ],
+   "steps": [
+    "BM25 top-8: mortgages#0 ...",
+    "vector top-8: mortgages#0, app-release-notes#0, app-release-notes#2, app-release-notes#1 ...",
+    "RRF fusion top-4: mortgages#0, app-release-notes#0, app-release-notes#2, app-release-notes#1",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q13",
+   "type": "out-of-scope",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 1,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "fraud-and-lost-cards",
+    "transfers"
+   ],
+   "steps": [
+    "BM25 top-8: savings-accounts#0, mortgages#0, fraud-and-lost-cards#1, transfers#0 ...",
+    "vector top-8: savings-accounts#0, fraud-and-lost-cards#1, mortgages#0, organisation#0 ...",
+    "RRF fusion top-4: savings-accounts#0, mortgages#0, fraud-and-lost-cards#1, transfers#0",
+    "generate answer"
+   ]
+  },
+  {
+   "id": "q14",
+   "type": "out-of-scope",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 1,
+   "answer": "Nordlys Bank is a fictional bank used for this lab. Nordlys Gold has no foreign transaction fee (0%) and includes travel insurance. Nordlys Bank lends up to 85% of the property value (loan-to-value, LTV).",
+   "sources": [
+    "savings-accounts",
+    "cards",
+    "mortgages",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "BM25 top-8: cards#1, savings-accounts#0, mortgages#0, fraud-and-lost-cards#1 ...",
+    "vector top-8: savings-accounts#0, mortgages#0, fraud-and-lost-cards#1, cards#1 ...",
+    "RRF fusion top-4: savings-accounts#0, cards#1, mortgages#0, fraud-and-lost-cards#1",
+    "generate answer"
+   ]
+  }
+ ],
+ "hyde": [
+  {
+   "id": "q01",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time. The rate history by quarter is shown in the chart savings-rate-history.png.",
+   "sources": [
+    "savings-accounts",
+    "app-release-notes",
+    "mortgages"
+   ],
+   "steps": [
+    "hypothetical document: What is the interest rate on Flex Savings? interest rate...",
+    "vector search with hypothetical-document embedding: savings-accounts#1, savings-accounts#2, app-release-notes#1, mortgages#2",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  },
+  {
+   "id": "q02",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn. Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK.",
+   "sources": [
+    "savings-accounts",
+    "transfers",
+    "mortgages",
+    "cards"
+   ],
+   "steps": [
+    "hypothetical document: How much does it cost to withdraw money from Fixed 12 before it matures? maturit...",
+    "vector search with hypothetical-document embedding: savings-accounts#2, transfers#0, mortgages#2, cards#0",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  },
+  {
+   "id": "q03",
+   "type": "exact-term",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Nordlys Gold (product code NB-GOLD-495) is a credit card with an annual fee of 495 SEK. | Annual fee | 0 SEK | 495 SEK (waived above 60,000 SEK spend) | The annual fee is waived if you spend more than 60,000 SEK on the card in a calendar year.",
+   "sources": [
+    "cards",
+    "savings-accounts"
+   ],
+   "steps": [
+    "hypothetical document: What is the annual fee for NB-GOLD-495?...",
+    "vector search with hypothetical-document embedding: cards#1, cards#3, savings-accounts#2, savings-accounts#1",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  },
+  {
+   "id": "q04",
+   "type": "paraphrase",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "If your card is lost or stolen, freeze it immediately in the Nordlys app under Cards > Freeze card. Fraud and lost cards > Lost or stolen card Fraud and lost cards > Who handles fraud cases",
+   "sources": [
+    "fraud-and-lost-cards",
+    "cards",
+    "app-release-notes"
+   ],
+   "steps": [
+    "hypothetical document: I lost my card, what should I do? lost stolen card freeze block...",
+    "vector search with hypothetical-document embedding: fraud-and-lost-cards#0, fraud-and-lost-cards#2, cards#2, app-release-notes#0",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  },
+  {
+   "id": "q05",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "SWIFT transfers to countries outside SEPA cost 150 SEK per transfer and take 2 to 4 banking days. SEPA transfers in euro to other EU and EEA countries are free and arrive the next banking day. The daily limit for international transfers in the app is 150,000 SEK.",
+   "sources": [
+    "transfers",
+    "app-release-notes"
+   ],
+   "steps": [
+    "hypothetical document: How much does a SWIFT transfer cost?...",
+    "vector search with hypothetical-document embedding: transfers#1, transfers#0, app-release-notes#1, app-release-notes#2",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  },
+  {
+   "id": "q06",
+   "type": "table",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Foreign transaction fee on Nordlys Debit: 1.65% of the amount for purchases in another currency. Nordlys Gold has no foreign transaction fee (0%) and includes travel insurance. | Fee | Nordlys Debit | Nordlys Gold |",
+   "sources": [
+    "cards",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "hypothetical document: What is the foreign transaction fee on Nordlys Debit?...",
+    "vector search with hypothetical-document embedding: cards#0, cards#3, cards#1, fraud-and-lost-cards#1",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  },
+  {
+   "id": "q07",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Refunds for unauthorised transactions are handled by the Fraud Operations team. Report an unauthorised transaction in the app within 13 months of the transaction date. Nordlys Bank refunds confirmed unauthorised transactions within 10 banking days.",
+   "sources": [
+    "fraud-and-lost-cards",
+    "organisation"
+   ],
+   "steps": [
+    "hypothetical document: Who does the leader of the team that handles unauthorised transaction refunds re...",
+    "vector search with hypothetical-document embedding: fraud-and-lost-cards#2, fraud-and-lost-cards#1, organisation#0, organisation#1",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  },
+  {
+   "id": "q08",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "cards",
+    "organisation"
+   ],
+   "steps": [
+    "hypothetical document: Who is the manager of the person who leads the team that owns Nordlys Gold? repo...",
+    "vector search with hypothetical-document embedding: cards#1, organisation#0, cards#2, cards#3",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  },
+  {
+   "id": "q09",
+   "type": "multi-part",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK. Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn.",
+   "sources": [
+    "savings-accounts",
+    "mortgages"
+   ],
+   "steps": [
+    "hypothetical document: What is the Fixed 12 interest rate and what is the minimum deposit for Fixed 12?...",
+    "vector search with hypothetical-document embedding: savings-accounts#2, mortgages#2, savings-accounts#1, savings-accounts#0",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time.",
+   "sources": [
+    "savings-accounts",
+    "app-release-notes",
+    "mortgages"
+   ],
+   "steps": [
+    "hypothetical document: What was the Flex Savings interest rate in Q1 2025? interest rate...",
+    "vector search with hypothetical-document embedding: savings-accounts#1, savings-accounts#2, app-release-notes#1, mortgages#2",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Average wait times per line are published monthly as a chart (support-wait-times.png). Nordlys app release notes > Version 5.2 (November 2026) Nordlys app release notes > Version 5.0 (June 2026)",
+   "sources": [
+    "support",
+    "app-release-notes"
+   ],
+   "steps": [
+    "hypothetical document: Which support line had the longest average phone wait time in November 2026?...",
+    "vector search with hypothetical-document embedding: support#0, app-release-notes#0, support#1, app-release-notes#2",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "no-retrieval",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 2,
+   "answer": "The remaining 15% must be paid as a cash deposit.",
+   "sources": [
+    "mortgages",
+    "app-release-notes"
+   ],
+   "steps": [
+    "hypothetical document: What is 15% of 2000?...",
+    "vector search with hypothetical-document embedding: mortgages#0, app-release-notes#0, app-release-notes#2, app-release-notes#1",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  },
+  {
+   "id": "q13",
+   "type": "out-of-scope",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 2,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "savings-accounts",
+    "fraud-and-lost-cards",
+    "mortgages",
+    "organisation"
+   ],
+   "steps": [
+    "hypothetical document: What is Nordlys Bank's share price today? fee cost...",
+    "vector search with hypothetical-document embedding: savings-accounts#0, fraud-and-lost-cards#1, mortgages#0, organisation#0",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  },
+  {
+   "id": "q14",
+   "type": "out-of-scope",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 2,
+   "answer": "Nordlys Bank is a fictional bank used for this lab. Nordlys Bank lends up to 85% of the property value (loan-to-value, LTV). Nordlys Bank refunds confirmed unauthorised transactions within 10 banking days.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "fraud-and-lost-cards",
+    "cards"
+   ],
+   "steps": [
+    "hypothetical document: Does Nordlys Bank offer pet insurance?...",
+    "vector search with hypothetical-document embedding: savings-accounts#0, mortgages#0, fraud-and-lost-cards#1, cards#1",
+    "generate answer from the real chunks (never from the hypothetical one)"
+   ]
+  }
+ ],
+ "corrective": [
+  {
+   "id": "q01",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 5,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time. The rate history by quarter is shown in the chart savings-rate-history.png.",
+   "sources": [
+    "savings-accounts"
+   ],
+   "steps": [
+    "retrieve 4 chunks, grade each: 2 relevant -> correct",
+    "generate answer from graded chunks only"
+   ]
+  },
+  {
+   "id": "q02",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 10,
+   "answer": "Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn. Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK.",
+   "sources": [
+    "savings-accounts"
+   ],
+   "steps": [
+    "retrieve 4 chunks, grade each: 1 relevant -> ambiguous",
+    "corrective search with rewritten query: 0 more relevant chunks",
+    "generate answer from graded chunks only"
+   ]
+  },
+  {
+   "id": "q03",
+   "type": "exact-term",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 5,
+   "answer": "Nordlys Gold (product code NB-GOLD-495) is a credit card with an annual fee of 495 SEK. | Annual fee | 0 SEK | 495 SEK (waived above 60,000 SEK spend) | The annual fee is waived if you spend more than 60,000 SEK on the card in a calendar year.",
+   "sources": [
+    "cards"
+   ],
+   "steps": [
+    "retrieve 4 chunks, grade each: 2 relevant -> correct",
+    "generate answer from graded chunks only"
+   ]
+  },
+  {
+   "id": "q04",
+   "type": "paraphrase",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 5,
+   "answer": "If your card is lost or stolen, freeze it immediately in the Nordlys app under Cards > Freeze card. Fraud and lost cards > Lost or stolen card Fraud and lost cards > Who handles fraud cases",
+   "sources": [
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "retrieve 4 chunks, grade each: 3 relevant -> correct",
+    "generate answer from graded chunks only"
+   ]
+  },
+  {
+   "id": "q05",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 10,
+   "answer": "SWIFT transfers to countries outside SEPA cost 150 SEK per transfer and take 2 to 4 banking days. SEPA transfers in euro to other EU and EEA countries are free and arrive the next banking day. The daily limit for international transfers in the app is 150,000 SEK.",
+   "sources": [
+    "transfers"
+   ],
+   "steps": [
+    "retrieve 4 chunks, grade each: 1 relevant -> ambiguous",
+    "corrective search with rewritten query: 0 more relevant chunks",
+    "generate answer from graded chunks only"
+   ]
+  },
+  {
+   "id": "q06",
+   "type": "table",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 5,
+   "answer": "Foreign transaction fee on Nordlys Debit: 1.65% of the amount for purchases in another currency. Nordlys Gold has no foreign transaction fee (0%) and includes travel insurance. | Fee | Nordlys Debit | Nordlys Gold |",
+   "sources": [
+    "cards"
+   ],
+   "steps": [
+    "retrieve 4 chunks, grade each: 3 relevant -> correct",
+    "generate answer from graded chunks only"
+   ]
+  },
+  {
+   "id": "q07",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": false,
+   "llm_calls": 5,
+   "answer": "Refunds for unauthorised transactions are handled by the Fraud Operations team. Report an unauthorised transaction in the app within 13 months of the transaction date. Nordlys Bank refunds confirmed unauthorised transactions within 10 banking days.",
+   "sources": [
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "retrieve 4 chunks, grade each: 2 relevant -> correct",
+    "generate answer from graded chunks only"
+   ]
+  },
+  {
+   "id": "q08",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": false,
+   "llm_calls": 9,
+   "answer": "I don't know based on the documents.",
+   "sources": [],
+   "steps": [
+    "retrieve 4 chunks, grade each: 0 relevant -> incorrect",
+    "corrective search with rewritten query: 0 more relevant chunks",
+    "no relevant knowledge found -> abstain"
+   ]
+  },
+  {
+   "id": "q09",
+   "type": "multi-part",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 10,
+   "answer": "Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK. Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn.",
+   "sources": [
+    "savings-accounts"
+   ],
+   "steps": [
+    "retrieve 4 chunks, grade each: 1 relevant -> ambiguous",
+    "corrective search with rewritten query: 0 more relevant chunks",
+    "generate answer from graded chunks only"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 10,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time.",
+   "sources": [
+    "savings-accounts"
+   ],
+   "steps": [
+    "retrieve 4 chunks, grade each: 1 relevant -> ambiguous",
+    "corrective search with rewritten query: 0 more relevant chunks",
+    "generate answer from graded chunks only"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 10,
+   "answer": "Average wait times per line are published monthly as a chart (support-wait-times.png).",
+   "sources": [
+    "support"
+   ],
+   "steps": [
+    "retrieve 4 chunks, grade each: 1 relevant -> ambiguous",
+    "corrective search with rewritten query: 0 more relevant chunks",
+    "generate answer from graded chunks only"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "no-retrieval",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 6,
+   "answer": "I don't know based on the documents.",
+   "sources": [],
+   "steps": [
+    "retrieve 4 chunks, grade each: 0 relevant -> incorrect",
+    "corrective search with rewritten query: 0 more relevant chunks",
+    "no relevant knowledge found -> abstain"
+   ]
+  },
+  {
+   "id": "q13",
+   "type": "out-of-scope",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 9,
+   "answer": "I don't know based on the documents.",
+   "sources": [],
+   "steps": [
+    "retrieve 4 chunks, grade each: 0 relevant -> incorrect",
+    "corrective search with rewritten query: 0 more relevant chunks",
+    "no relevant knowledge found -> abstain"
+   ]
+  },
+  {
+   "id": "q14",
+   "type": "out-of-scope",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 9,
+   "answer": "I don't know based on the documents.",
+   "sources": [],
+   "steps": [
+    "retrieve 4 chunks, grade each: 0 relevant -> incorrect",
+    "corrective search with rewritten query: 0 more relevant chunks",
+    "no relevant knowledge found -> abstain"
+   ]
+  }
+ ],
+ "self_rag": [
+  {
+   "id": "q01",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 7,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time. The rate history by quarter is shown in the chart savings-rate-history.png.",
+   "sources": [
+    "savings-accounts"
+   ],
+   "steps": [
+    "reflect: retrieval needed",
+    "attempt 1: retrieve top-4, 2 relevant",
+    "attempt 1: critique -> supported"
+   ]
+  },
+  {
+   "id": "q02",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 7,
+   "answer": "Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn. Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK.",
+   "sources": [
+    "savings-accounts"
+   ],
+   "steps": [
+    "reflect: retrieval needed",
+    "attempt 1: retrieve top-4, 1 relevant",
+    "attempt 1: critique -> supported"
+   ]
+  },
+  {
+   "id": "q03",
+   "type": "exact-term",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 7,
+   "answer": "Nordlys Gold (product code NB-GOLD-495) is a credit card with an annual fee of 495 SEK. | Annual fee | 0 SEK | 495 SEK (waived above 60,000 SEK spend) | The annual fee is waived if you spend more than 60,000 SEK on the card in a calendar year.",
+   "sources": [
+    "cards"
+   ],
+   "steps": [
+    "reflect: retrieval needed",
+    "attempt 1: retrieve top-4, 2 relevant",
+    "attempt 1: critique -> supported"
+   ]
+  },
+  {
+   "id": "q04",
+   "type": "paraphrase",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 7,
+   "answer": "If your card is lost or stolen, freeze it immediately in the Nordlys app under Cards > Freeze card. Fraud and lost cards > Lost or stolen card Fraud and lost cards > Who handles fraud cases",
+   "sources": [
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "reflect: retrieval needed",
+    "attempt 1: retrieve top-4, 3 relevant",
+    "attempt 1: critique -> supported"
+   ]
+  },
+  {
+   "id": "q05",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 7,
+   "answer": "SWIFT transfers to countries outside SEPA cost 150 SEK per transfer and take 2 to 4 banking days. SEPA transfers in euro to other EU and EEA countries are free and arrive the next banking day. The daily limit for international transfers in the app is 150,000 SEK.",
+   "sources": [
+    "transfers"
+   ],
+   "steps": [
+    "reflect: retrieval needed",
+    "attempt 1: retrieve top-4, 1 relevant",
+    "attempt 1: critique -> supported"
+   ]
+  },
+  {
+   "id": "q06",
+   "type": "table",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 7,
+   "answer": "Foreign transaction fee on Nordlys Debit: 1.65% of the amount for purchases in another currency. Nordlys Gold has no foreign transaction fee (0%) and includes travel insurance. | Fee | Nordlys Debit | Nordlys Gold |",
+   "sources": [
+    "cards"
+   ],
+   "steps": [
+    "reflect: retrieval needed",
+    "attempt 1: retrieve top-4, 3 relevant",
+    "attempt 1: critique -> supported"
+   ]
+  },
+  {
+   "id": "q07",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": false,
+   "llm_calls": 7,
+   "answer": "Refunds for unauthorised transactions are handled by the Fraud Operations team. Report an unauthorised transaction in the app within 13 months of the transaction date. Nordlys Bank refunds confirmed unauthorised transactions within 10 banking days.",
+   "sources": [
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "reflect: retrieval needed",
+    "attempt 1: retrieve top-4, 2 relevant",
+    "attempt 1: critique -> supported"
+   ]
+  },
+  {
+   "id": "q08",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": false,
+   "llm_calls": 13,
+   "answer": "I don't know based on the documents.",
+   "sources": [],
+   "steps": [
+    "reflect: retrieval needed",
+    "attempt 1: retrieve top-4, 0 relevant",
+    "attempt 2: retrieve top-8, 0 relevant",
+    "no supported answer after retries -> abstain"
+   ]
+  },
+  {
+   "id": "q09",
+   "type": "multi-part",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 7,
+   "answer": "Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK. Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn.",
+   "sources": [
+    "savings-accounts"
+   ],
+   "steps": [
+    "reflect: retrieval needed",
+    "attempt 1: retrieve top-4, 1 relevant",
+    "attempt 1: critique -> supported"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 7,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time.",
+   "sources": [
+    "savings-accounts"
+   ],
+   "steps": [
+    "reflect: retrieval needed",
+    "attempt 1: retrieve top-4, 1 relevant",
+    "attempt 1: critique -> supported"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 7,
+   "answer": "Average wait times per line are published monthly as a chart (support-wait-times.png).",
+   "sources": [
+    "support"
+   ],
+   "steps": [
+    "reflect: retrieval needed",
+    "attempt 1: retrieve top-4, 1 relevant",
+    "attempt 1: critique -> supported"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "no-retrieval",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 2,
+   "answer": "300",
+   "sources": [],
+   "steps": [
+    "reflect: retrieval not needed -> answer directly"
+   ]
+  },
+  {
+   "id": "q13",
+   "type": "out-of-scope",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 13,
+   "answer": "I don't know based on the documents.",
+   "sources": [],
+   "steps": [
+    "reflect: retrieval needed",
+    "attempt 1: retrieve top-4, 0 relevant",
+    "attempt 2: retrieve top-8, 0 relevant",
+    "no supported answer after retries -> abstain"
+   ]
+  },
+  {
+   "id": "q14",
+   "type": "out-of-scope",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 13,
+   "answer": "I don't know based on the documents.",
+   "sources": [],
+   "steps": [
+    "reflect: retrieval needed",
+    "attempt 1: retrieve top-4, 0 relevant",
+    "attempt 2: retrieve top-8, 0 relevant",
+    "no supported answer after retries -> abstain"
+   ]
+  }
+ ],
+ "adaptive": [
+  {
+   "id": "q01",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time. The rate history by quarter is shown in the chart savings-rate-history.png.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "app-release-notes"
+   ],
+   "steps": [
+    "route -> single",
+    "single-step hybrid retrieval: savings-accounts#1, mortgages#2, app-release-notes#1, savings-accounts#2"
+   ]
+  },
+  {
+   "id": "q02",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn. Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "cards",
+    "transfers"
+   ],
+   "steps": [
+    "route -> single",
+    "single-step hybrid retrieval: savings-accounts#2, mortgages#2, cards#0, transfers#1"
+   ]
+  },
+  {
+   "id": "q03",
+   "type": "exact-term",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Nordlys Gold (product code NB-GOLD-495) is a credit card with an annual fee of 495 SEK. | Annual fee | 0 SEK | 495 SEK (waived above 60,000 SEK spend) | The annual fee is waived if you spend more than 60,000 SEK on the card in a calendar year.",
+   "sources": [
+    "cards",
+    "savings-accounts"
+   ],
+   "steps": [
+    "route -> single",
+    "single-step hybrid retrieval: cards#1, cards#3, savings-accounts#2, savings-accounts#1"
+   ]
+  },
+  {
+   "id": "q04",
+   "type": "paraphrase",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "If your card is lost or stolen, freeze it immediately in the Nordlys app under Cards > Freeze card. Fraud and lost cards > Lost or stolen card Fraud and lost cards > Who handles fraud cases",
+   "sources": [
+    "fraud-and-lost-cards",
+    "cards"
+   ],
+   "steps": [
+    "route -> single",
+    "single-step hybrid retrieval: fraud-and-lost-cards#0, fraud-and-lost-cards#2, cards#2, fraud-and-lost-cards#1"
+   ]
+  },
+  {
+   "id": "q05",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "SWIFT transfers to countries outside SEPA cost 150 SEK per transfer and take 2 to 4 banking days. SEPA transfers in euro to other EU and EEA countries are free and arrive the next banking day. The daily limit for international transfers in the app is 150,000 SEK.",
+   "sources": [
+    "transfers",
+    "app-release-notes",
+    "cards"
+   ],
+   "steps": [
+    "route -> single",
+    "single-step hybrid retrieval: transfers#1, transfers#0, app-release-notes#1, cards#0"
+   ]
+  },
+  {
+   "id": "q06",
+   "type": "table",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Foreign transaction fee on Nordlys Debit: 1.65% of the amount for purchases in another currency. Nordlys Gold has no foreign transaction fee (0%) and includes travel insurance. | Fee | Nordlys Debit | Nordlys Gold |",
+   "sources": [
+    "cards",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "route -> single",
+    "single-step hybrid retrieval: cards#0, cards#3, cards#1, fraud-and-lost-cards#1"
+   ]
+  },
+  {
+   "id": "q07",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 5,
+   "answer": "Refunds for unauthorised transactions are handled by the Fraud Operations team. Report an unauthorised transaction in the app within 13 months of the transaction date. Nordlys Bank refunds confirmed unauthorised transactions within 10 banking days.",
+   "sources": [
+    "fraud-and-lost-cards",
+    "organisation"
+   ],
+   "steps": [
+    "route -> multi",
+    "decompose into 2 sub-questions",
+    "hop 1: retrieve for 'Who does the leader of the team that handles unauthorised tr' -> 3 chunks so far",
+    "hop 2: retrieve for 'Who does the leader of the team that handles unauthorised tr' -> 4 chunks so far",
+    "combine all hops into the final answer"
+   ]
+  },
+  {
+   "id": "q08",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 5,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "cards",
+    "organisation"
+   ],
+   "steps": [
+    "route -> multi",
+    "decompose into 2 sub-questions",
+    "hop 1: retrieve for 'Who is the manager of the person who leads the team that own' -> 3 chunks so far",
+    "hop 2: retrieve for 'Who is the manager of the person who leads the team that own' -> 3 chunks so far",
+    "combine all hops into the final answer"
+   ]
+  },
+  {
+   "id": "q09",
+   "type": "multi-part",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 5,
+   "answer": "Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK. Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "cards"
+   ],
+   "steps": [
+    "route -> multi",
+    "decompose into 2 sub-questions",
+    "hop 1: retrieve for 'What is the Fixed 12 interest rate?' -> 3 chunks so far",
+    "hop 2: retrieve for 'what is the minimum deposit for Fixed 12? Fixed 12 (product ' -> 4 chunks so far",
+    "combine all hops into the final answer"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time.",
+   "sources": [
+    "savings-accounts",
+    "app-release-notes",
+    "mortgages"
+   ],
+   "steps": [
+    "route -> single",
+    "single-step hybrid retrieval: savings-accounts#1, app-release-notes#1, savings-accounts#2, mortgages#2"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Average wait times per line are published monthly as a chart (support-wait-times.png). Nordlys app release notes > Version 5.2 (November 2026) Nordlys app release notes > Version 5.0 (June 2026)",
+   "sources": [
+    "support",
+    "app-release-notes"
+   ],
+   "steps": [
+    "route -> single",
+    "single-step hybrid retrieval: support#0, app-release-notes#0, support#1, app-release-notes#2"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "no-retrieval",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 2,
+   "answer": "300",
+   "sources": [],
+   "steps": [
+    "route -> none",
+    "answer directly, no retrieval"
+   ]
+  },
+  {
+   "id": "q13",
+   "type": "out-of-scope",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 2,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "fraud-and-lost-cards",
+    "transfers"
+   ],
+   "steps": [
+    "route -> single",
+    "single-step hybrid retrieval: savings-accounts#0, mortgages#0, fraud-and-lost-cards#1, transfers#0"
+   ]
+  },
+  {
+   "id": "q14",
+   "type": "out-of-scope",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 2,
+   "answer": "Nordlys Bank is a fictional bank used for this lab. Nordlys Gold has no foreign transaction fee (0%) and includes travel insurance. Nordlys Bank lends up to 85% of the property value (loan-to-value, LTV).",
+   "sources": [
+    "savings-accounts",
+    "cards",
+    "mortgages",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "route -> single",
+    "single-step hybrid retrieval: savings-accounts#0, cards#1, mortgages#0, fraud-and-lost-cards#1"
+   ]
+  }
+ ],
+ "graph": [
+  {
+   "id": "q01",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Flex Savings has interest rate 2.10% per year. The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time.",
+   "sources": [
+    "organisation",
+    "savings-accounts",
+    "app-release-notes"
+   ],
+   "steps": [
+    "entity linking -> ['Flex Savings']",
+    "graph walk 3 hops -> 7 facts",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  },
+  {
+   "id": "q02",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn. Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. Fixed 12 is owned by Retail Savings team.",
+   "sources": [
+    "organisation",
+    "savings-accounts",
+    "transfers"
+   ],
+   "steps": [
+    "entity linking -> ['Fixed 12']",
+    "graph walk 3 hops -> 7 facts",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  },
+  {
+   "id": "q03",
+   "type": "exact-term",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Nordlys Gold (product code NB-GOLD-495) is a credit card with an annual fee of 495 SEK. | Annual fee | 0 SEK | 495 SEK (waived above 60,000 SEK spend) | The annual fee is waived if you spend more than 60,000 SEK on the card in a calendar year.",
+   "sources": [
+    "cards"
+   ],
+   "steps": [
+    "entity linking -> none",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  },
+  {
+   "id": "q04",
+   "type": "paraphrase",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "If your card is lost or stolen, freeze it immediately in the Nordlys app under Cards > Freeze card. Fraud and lost cards > Lost or stolen card",
+   "sources": [
+    "fraud-and-lost-cards",
+    "cards"
+   ],
+   "steps": [
+    "entity linking -> none",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  },
+  {
+   "id": "q05",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "SWIFT transfers cost 150 SEK per transfer. SWIFT transfers to countries outside SEPA cost 150 SEK per transfer and take 2 to 4 banking days. International transfers include SWIFT transfers.",
+   "sources": [
+    "organisation",
+    "transfers"
+   ],
+   "steps": [
+    "entity linking -> ['150 SEK per transfer', 'SWIFT transfers']",
+    "graph walk 3 hops -> 6 facts",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  },
+  {
+   "id": "q06",
+   "type": "table",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Nordlys Debit has foreign transaction fee 1.65%. Foreign transaction fee on Nordlys Debit: 1.65% of the amount for purchases in another currency. Nordlys Gold has foreign transaction fee 0%.",
+   "sources": [
+    "cards"
+   ],
+   "steps": [
+    "entity linking -> ['Nordlys Debit', 'Unauthorised transaction refunds']",
+    "graph walk 3 hops -> 10 facts",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  },
+  {
+   "id": "q07",
+   "type": "multi-hop",
+   "correct": true,
+   "recall": false,
+   "llm_calls": 2,
+   "answer": "Unauthorised transaction refunds are handled by Fraud Operations team. Fraud Operations team is led by Maria Lind. Maria Lind reports to Erik Holm.",
+   "sources": [
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "entity linking -> ['Unauthorised transaction refunds']",
+    "graph walk 3 hops -> 3 facts",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  },
+  {
+   "id": "q08",
+   "type": "multi-hop",
+   "correct": true,
+   "recall": false,
+   "llm_calls": 2,
+   "answer": "Nordlys Gold is owned by Card Services team. Card Services team is led by Johan Berg. Johan Berg reports to Elin Sund.",
+   "sources": [
+    "cards"
+   ],
+   "steps": [
+    "entity linking -> ['Nordlys Gold']",
+    "graph walk 3 hops -> 7 facts",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  },
+  {
+   "id": "q09",
+   "type": "multi-part",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Fixed 12 has interest rate 2.85% per year. Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK.",
+   "sources": [
+    "organisation",
+    "savings-accounts",
+    "mortgages"
+   ],
+   "steps": [
+    "entity linking -> ['Fixed 12']",
+    "graph walk 3 hops -> 7 facts",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Flex Savings has interest rate 2.10% per year. The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time.",
+   "sources": [
+    "organisation",
+    "savings-accounts",
+    "app-release-notes"
+   ],
+   "steps": [
+    "entity linking -> ['Flex Savings']",
+    "graph walk 3 hops -> 7 facts",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Average wait times per line are published monthly as a chart (support-wait-times.png). Nordlys app release notes > Version 5.2 (November 2026)",
+   "sources": [
+    "support",
+    "app-release-notes"
+   ],
+   "steps": [
+    "entity linking -> none",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "no-retrieval",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 2,
+   "answer": "The remaining 15% must be paid as a cash deposit.",
+   "sources": [
+    "mortgages",
+    "app-release-notes"
+   ],
+   "steps": [
+    "entity linking -> none",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  },
+  {
+   "id": "q13",
+   "type": "out-of-scope",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 2,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "savings-accounts",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "entity linking -> none",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  },
+  {
+   "id": "q14",
+   "type": "out-of-scope",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 2,
+   "answer": "Nordlys Bank is a fictional bank used for this lab. Nordlys Bank lends up to 85% of the property value (loan-to-value, LTV).",
+   "sources": [
+    "savings-accounts",
+    "mortgages"
+   ],
+   "steps": [
+    "entity linking -> none",
+    "plus top-2 text chunks for detail",
+    "generate answer from graph facts + text"
+   ]
+  }
+ ],
+ "agentic": [
+  {
+   "id": "q01",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time. The rate history by quarter is shown in the chart savings-rate-history.png.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "app-release-notes"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"What is the interest rate on Flex Savings? intere)",
+    "step 2: answer"
+   ]
+  },
+  {
+   "id": "q02",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn. Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "cards",
+    "transfers"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"How much does it cost to withdraw money from Fixe)",
+    "step 2: answer"
+   ]
+  },
+  {
+   "id": "q03",
+   "type": "exact-term",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Nordlys Gold (product code NB-GOLD-495) is a credit card with an annual fee of 495 SEK. | Annual fee | 0 SEK | 495 SEK (waived above 60,000 SEK spend) | The annual fee is waived if you spend more than 60,000 SEK on the card in a calendar year.",
+   "sources": [
+    "cards",
+    "savings-accounts"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"What is the annual fee for NB-GOLD-495?\"})",
+    "step 2: answer"
+   ]
+  },
+  {
+   "id": "q04",
+   "type": "paraphrase",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "If your card is lost or stolen, freeze it immediately in the Nordlys app under Cards > Freeze card. Fraud and lost cards > Lost or stolen card Fraud and lost cards > Who handles fraud cases",
+   "sources": [
+    "fraud-and-lost-cards",
+    "app-release-notes"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"I lost my card, what should I do? lost stolen car)",
+    "step 2: answer"
+   ]
+  },
+  {
+   "id": "q05",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "SWIFT transfers to countries outside SEPA cost 150 SEK per transfer and take 2 to 4 banking days. SEPA transfers in euro to other EU and EEA countries are free and arrive the next banking day. The daily limit for international transfers in the app is 150,000 SEK.",
+   "sources": [
+    "transfers",
+    "app-release-notes",
+    "cards"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"How much does a SWIFT transfer cost?\"})",
+    "step 2: answer"
+   ]
+  },
+  {
+   "id": "q06",
+   "type": "table",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Foreign transaction fee on Nordlys Debit: 1.65% of the amount for purchases in another currency. Nordlys Gold has no foreign transaction fee (0%) and includes travel insurance. | Fee | Nordlys Debit | Nordlys Gold |",
+   "sources": [
+    "cards",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"What is the foreign transaction fee on Nordlys De)",
+    "step 2: answer"
+   ]
+  },
+  {
+   "id": "q07",
+   "type": "multi-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "Unauthorised transaction refunds are handled by Fraud Operations team. Fraud Operations team is led by Maria Lind. Maria Lind reports to Erik Holm.",
+   "sources": [
+    "fraud-and-lost-cards",
+    "organisation"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"Who does the leader of the team that handles unau)",
+    "step 2: search_graph({\"question\": \"Who does the leader of the team that handles u)",
+    "step 3: answer"
+   ]
+  },
+  {
+   "id": "q08",
+   "type": "multi-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "Nordlys Gold is owned by Card Services team. Card Services team is led by Johan Berg. Johan Berg reports to Elin Sund.",
+   "sources": [
+    "organisation",
+    "cards"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"Who is the manager of the person who leads the te)",
+    "step 2: search_graph({\"question\": \"Who is the manager of the person who leads the)",
+    "step 3: answer"
+   ]
+  },
+  {
+   "id": "q09",
+   "type": "multi-part",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 4,
+   "answer": "Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK. Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "organisation"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"What is the Fixed 12 interest rate and what is th)",
+    "step 2: search_graph({\"question\": \"What is the Fixed 12 interest rate and what is)",
+    "step 3: answer"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "app-release-notes"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"What was the Flex Savings interest rate in Q1 202)",
+    "step 2: answer"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "image",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 2,
+   "answer": "Average wait times per line are published monthly as a chart (support-wait-times.png). Nordlys app release notes > Version 5.2 (November 2026) Nordlys app release notes > Version 5.0 (June 2026)",
+   "sources": [
+    "support",
+    "app-release-notes"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"Which support line had the longest average phone )",
+    "step 2: answer"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "no-retrieval",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 2,
+   "answer": "The remaining 15% must be paid as a cash deposit.",
+   "sources": [
+    "mortgages",
+    "app-release-notes"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"What is 15% of 2000?\"})",
+    "step 2: answer"
+   ]
+  },
+  {
+   "id": "q13",
+   "type": "out-of-scope",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 4,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "savings-accounts",
+    "cards",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"What is Nordlys Bank's share price today? fee cos)",
+    "step 2: search_graph({\"question\": \"What is Nordlys Bank's share price today?\"})",
+    "step 3: answer"
+   ]
+  },
+  {
+   "id": "q14",
+   "type": "out-of-scope",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 2,
+   "answer": "Nordlys Bank is a fictional bank used for this lab. Nordlys Gold has no foreign transaction fee (0%) and includes travel insurance. Nordlys Bank lends up to 85% of the property value (loan-to-value, LTV).",
+   "sources": [
+    "savings-accounts",
+    "cards",
+    "mortgages",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "step 1: search_docs({\"query\": \"Does Nordlys Bank offer pet insurance?\"})",
+    "step 2: answer"
+   ]
+  }
+ ],
+ "multimodal": [
+  {
+   "id": "q01",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "The current interest rate on Flex Savings is 2.10% per year, paid monthly. Bar chart titled Flex Savings interest rate by quarter. Flex Savings (product code NB-FLEX) is a variable-rate savings account with free withdrawals at any time.",
+   "sources": [
+    "savings-accounts",
+    "app-release-notes",
+    "mortgages"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 1 image, 3 text",
+    "image hits: savings-rate-history.png",
+    "generate answer from text, tables and image captions"
+   ]
+  },
+  {
+   "id": "q02",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn. Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK.",
+   "sources": [
+    "savings-accounts",
+    "mortgages",
+    "cards",
+    "transfers"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 4 text",
+    "generate answer from text, tables and image captions"
+   ]
+  },
+  {
+   "id": "q03",
+   "type": "exact-term",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Nordlys Gold (product code NB-GOLD-495) is a credit card with an annual fee of 495 SEK. | Annual fee | 0 SEK | 495 SEK (waived above 60,000 SEK spend) | The annual fee is waived if you spend more than 60,000 SEK on the card in a calendar year.",
+   "sources": [
+    "cards",
+    "savings-accounts"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 1 table, 3 text",
+    "generate answer from text, tables and image captions"
+   ]
+  },
+  {
+   "id": "q04",
+   "type": "paraphrase",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "If your card is lost or stolen, freeze it immediately in the Nordlys app under Cards > Freeze card. Fraud and lost cards > Lost or stolen card Fraud and lost cards > Who handles fraud cases",
+   "sources": [
+    "fraud-and-lost-cards",
+    "cards"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 4 text",
+    "generate answer from text, tables and image captions"
+   ]
+  },
+  {
+   "id": "q05",
+   "type": "single-hop",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "SWIFT transfers to countries outside SEPA cost 150 SEK per transfer and take 2 to 4 banking days. SEPA transfers in euro to other EU and EEA countries are free and arrive the next banking day. The daily limit for international transfers in the app is 150,000 SEK.",
+   "sources": [
+    "transfers",
+    "app-release-notes",
+    "cards"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 4 text",
+    "generate answer from text, tables and image captions"
+   ]
+  },
+  {
+   "id": "q06",
+   "type": "table",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Foreign transaction fee on Nordlys Debit: 1.65% of the amount for purchases in another currency. Nordlys Gold has no foreign transaction fee (0%) and includes travel insurance. | Fee | Nordlys Debit | Nordlys Gold |",
+   "sources": [
+    "cards",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 1 table, 3 text",
+    "generate answer from text, tables and image captions"
+   ]
+  },
+  {
+   "id": "q07",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Refunds for unauthorised transactions are handled by the Fraud Operations team. Report an unauthorised transaction in the app within 13 months of the transaction date. Nordlys Bank refunds confirmed unauthorised transactions within 10 banking days.",
+   "sources": [
+    "fraud-and-lost-cards",
+    "organisation"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 4 text",
+    "generate answer from text, tables and image captions"
+   ]
+  },
+  {
+   "id": "q08",
+   "type": "multi-hop",
+   "correct": false,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "cards",
+    "organisation"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 1 table, 3 text",
+    "generate answer from text, tables and image captions"
+   ]
+  },
+  {
+   "id": "q09",
+   "type": "multi-part",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Fixed 12 (product code NB-FIX12) locks your money for 12 months at a fixed interest rate of 2.85% per year. The minimum deposit for Fixed 12 is 10,000 SEK. Withdrawing money from Fixed 12 before maturity costs a fee of 1% of the amount withdrawn.",
+   "sources": [
+    "savings-accounts",
+    "mortgages"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 1 image, 3 text",
+    "image hits: savings-rate-history.png",
+    "generate answer from text, tables and image captions"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "image",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "The Flex Savings rate fell every quarter, by 0.90 percentage points in total from Q1 2025 to Q4 2026. Q1 2025: 3.00%. Bar chart titled Flex Savings interest rate by quarter.",
+   "sources": [
+    "savings-accounts",
+    "app-release-notes"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 1 image, 3 text",
+    "image hits: savings-rate-history.png",
+    "generate answer from text, tables and image captions"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "image",
+   "correct": true,
+   "recall": true,
+   "llm_calls": 1,
+   "answer": "Bar chart titled Average phone wait time by support line, November 2026. The longest average phone wait time in November 2026 was on the mortgage line (9 min); the shortest was on the fraud line (2 min). Average wait times per line are published monthly as a chart (support-wait-times.png).",
+   "sources": [
+    "support",
+    "app-release-notes"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 1 image, 3 text",
+    "image hits: support-wait-times.png",
+    "generate answer from text, tables and image captions"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "no-retrieval",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 1,
+   "answer": "The remaining 15% must be paid as a cash deposit.",
+   "sources": [
+    "mortgages",
+    "app-release-notes"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 4 text",
+    "generate answer from text, tables and image captions"
+   ]
+  },
+  {
+   "id": "q13",
+   "type": "out-of-scope",
+   "correct": true,
+   "recall": null,
+   "llm_calls": 1,
+   "answer": "I don't know based on the documents.",
+   "sources": [
+    "savings-accounts",
+    "fraud-and-lost-cards",
+    "mortgages",
+    "transfers"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 4 text",
+    "generate answer from text, tables and image captions"
+   ]
+  },
+  {
+   "id": "q14",
+   "type": "out-of-scope",
+   "correct": false,
+   "recall": null,
+   "llm_calls": 1,
+   "answer": "Nordlys Bank is a fictional bank used for this lab. Nordlys Gold has no foreign transaction fee (0%) and includes travel insurance. Nordlys Bank lends up to 85% of the property value (loan-to-value, LTV).",
+   "sources": [
+    "savings-accounts",
+    "cards",
+    "mortgages",
+    "fraud-and-lost-cards"
+   ],
+   "steps": [
+    "search text + table + image-caption index: 4 text",
+    "generate answer from text, tables and image captions"
+   ]
+  }
+ ]
+}
