@@ -1,0 +1,14 @@
+{"id": "q01", "type": "single-hop", "question": "What is the interest rate on Flex Savings?", "expected": ["2.10"], "sources": ["savings-accounts"]}
+{"id": "q02", "type": "single-hop", "question": "How much does it cost to withdraw money from Fixed 12 before it matures?", "expected": ["1%"], "sources": ["savings-accounts"]}
+{"id": "q03", "type": "exact-term", "question": "What is the annual fee for NB-GOLD-495?", "expected": ["495"], "sources": ["cards"]}
+{"id": "q04", "type": "paraphrase", "question": "I lost my card, what should I do?", "expected": ["freeze"], "sources": ["fraud-and-lost-cards"]}
+{"id": "q05", "type": "single-hop", "question": "How much does a SWIFT transfer cost?", "expected": ["150 sek"], "sources": ["transfers"]}
+{"id": "q06", "type": "table", "question": "What is the foreign transaction fee on Nordlys Debit?", "expected": ["1.65%"], "sources": ["cards"]}
+{"id": "q07", "type": "multi-hop", "question": "Who does the leader of the team that handles unauthorised transaction refunds report to?", "expected": ["erik holm"], "sources": ["organisation"]}
+{"id": "q08", "type": "multi-hop", "question": "Who is the manager of the person who leads the team that owns Nordlys Gold?", "expected": ["elin sund"], "sources": ["organisation"]}
+{"id": "q09", "type": "multi-part", "question": "What is the Fixed 12 interest rate and what is the minimum deposit for Fixed 12?", "expected": ["2.85", "10,000"], "sources": ["savings-accounts"]}
+{"id": "q10", "type": "image", "question": "What was the Flex Savings interest rate in Q1 2025?", "expected": ["3.00"], "sources": ["savings-accounts"]}
+{"id": "q11", "type": "image", "question": "Which support line had the longest average phone wait time in November 2026?", "expected": ["mortgage"], "sources": ["support"]}
+{"id": "q12", "type": "no-retrieval", "question": "What is 15% of 2000?", "expected": ["300"], "sources": []}
+{"id": "q13", "type": "out-of-scope", "question": "What is Nordlys Bank's share price today?", "expected": [], "abstain": true, "sources": []}
+{"id": "q14", "type": "out-of-scope", "question": "Does Nordlys Bank offer pet insurance?", "expected": [], "abstain": true, "sources": []}

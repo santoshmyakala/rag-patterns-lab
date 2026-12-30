@@ -1,0 +1,206 @@
+[
+ {
+  "s": "Flex Savings",
+  "p": "is owned by",
+  "o": "Retail Savings team",
+  "doc": "savings-accounts"
+ },
+ {
+  "s": "Fixed 12",
+  "p": "is owned by",
+  "o": "Retail Savings team",
+  "doc": "savings-accounts"
+ },
+ {
+  "s": "Nordlys Debit",
+  "p": "is owned by",
+  "o": "Card Services team",
+  "doc": "cards"
+ },
+ {
+  "s": "Nordlys Gold",
+  "p": "is owned by",
+  "o": "Card Services team",
+  "doc": "cards"
+ },
+ {
+  "s": "Mortgages",
+  "p": "are owned by",
+  "o": "Home Lending team",
+  "doc": "mortgages"
+ },
+ {
+  "s": "International transfers",
+  "p": "are handled by",
+  "o": "Payments team",
+  "doc": "transfers"
+ },
+ {
+  "s": "Unauthorised transaction refunds",
+  "p": "are handled by",
+  "o": "Fraud Operations team",
+  "doc": "fraud-and-lost-cards"
+ },
+ {
+  "s": "Fraud Operations team",
+  "p": "is led by",
+  "o": "Maria Lind",
+  "doc": "organisation"
+ },
+ {
+  "s": "Card Services team",
+  "p": "is led by",
+  "o": "Johan Berg",
+  "doc": "organisation"
+ },
+ {
+  "s": "Retail Savings team",
+  "p": "is led by",
+  "o": "Aisha Karimi",
+  "doc": "organisation"
+ },
+ {
+  "s": "Home Lending team",
+  "p": "is led by",
+  "o": "Lars Nyström",
+  "doc": "organisation"
+ },
+ {
+  "s": "Payments team",
+  "p": "is led by",
+  "o": "Sofia Ek",
+  "doc": "organisation"
+ },
+ {
+  "s": "Maria Lind",
+  "p": "reports to",
+  "o": "Erik Holm",
+  "doc": "organisation"
+ },
+ {
+  "s": "Johan Berg",
+  "p": "reports to",
+  "o": "Elin Sund",
+  "doc": "organisation"
+ },
+ {
+  "s": "Aisha Karimi",
+  "p": "reports to",
+  "o": "Elin Sund",
+  "doc": "organisation"
+ },
+ {
+  "s": "Lars Nyström",
+  "p": "reports to",
+  "o": "Elin Sund",
+  "doc": "organisation"
+ },
+ {
+  "s": "Sofia Ek",
+  "p": "reports to",
+  "o": "Daniel Ahl",
+  "doc": "organisation"
+ },
+ {
+  "s": "Erik Holm",
+  "p": "is the",
+  "o": "Chief Risk Officer",
+  "doc": "organisation"
+ },
+ {
+  "s": "Elin Sund",
+  "p": "is the",
+  "o": "Head of Retail Banking",
+  "doc": "organisation"
+ },
+ {
+  "s": "Daniel Ahl",
+  "p": "is the",
+  "o": "Chief Operating Officer",
+  "doc": "organisation"
+ },
+ {
+  "s": "Erik Holm",
+  "p": "reports to",
+  "o": "Karin Wall",
+  "doc": "organisation"
+ },
+ {
+  "s": "Elin Sund",
+  "p": "reports to",
+  "o": "Karin Wall",
+  "doc": "organisation"
+ },
+ {
+  "s": "Daniel Ahl",
+  "p": "reports to",
+  "o": "Karin Wall",
+  "doc": "organisation"
+ },
+ {
+  "s": "Karin Wall",
+  "p": "is the",
+  "o": "Chief Executive Officer",
+  "doc": "organisation"
+ },
+ {
+  "s": "Flex Savings",
+  "p": "has interest rate",
+  "o": "2.10% per year",
+  "doc": "savings-accounts"
+ },
+ {
+  "s": "Fixed 12",
+  "p": "has interest rate",
+  "o": "2.85% per year",
+  "doc": "savings-accounts"
+ },
+ {
+  "s": "Fixed 12",
+  "p": "charges early withdrawal fee",
+  "o": "1% of the amount withdrawn",
+  "doc": "savings-accounts"
+ },
+ {
+  "s": "Nordlys Gold",
+  "p": "has annual fee",
+  "o": "495 SEK",
+  "doc": "cards"
+ },
+ {
+  "s": "Nordlys Gold",
+  "p": "has foreign transaction fee",
+  "o": "0%",
+  "doc": "cards"
+ },
+ {
+  "s": "Nordlys Debit",
+  "p": "has foreign transaction fee",
+  "o": "1.65%",
+  "doc": "cards"
+ },
+ {
+  "s": "SWIFT transfers",
+  "p": "cost",
+  "o": "150 SEK per transfer",
+  "doc": "transfers"
+ },
+ {
+  "s": "International transfers",
+  "p": "include",
+  "o": "SWIFT transfers",
+  "doc": "transfers"
+ },
+ {
+  "s": "International transfers",
+  "p": "include",
+  "o": "SEPA transfers",
+  "doc": "transfers"
+ },
+ {
+  "s": "SEPA transfers",
+  "p": "cost",
+  "o": "nothing (free)",
+  "doc": "transfers"
+ }
+]

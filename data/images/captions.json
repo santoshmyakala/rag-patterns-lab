@@ -1,0 +1,12 @@
+{
+  "savings-rate-history.png": {
+    "doc_id": "savings-accounts",
+    "title": "Flex Savings interest rate by quarter",
+    "caption": "Bar chart titled Flex Savings interest rate by quarter. Q1 2025: 3.00%. Q2 2025: 2.90%. Q3 2025: 2.75%. Q4 2025: 2.60%. Q1 2026: 2.45%. Q2 2026: 2.30%. Q3 2026: 2.20%. Q4 2026: 2.10%. The Flex Savings rate fell every quarter, by 0.90 percentage points in total from Q1 2025 to Q4 2026."
+  },
+  "support-wait-times.png": {
+    "doc_id": "support",
+    "title": "Average phone wait time by support line (November 2026)",
+    "caption": "Bar chart titled Average phone wait time by support line, November 2026. Card line: 4 min. Fraud line: 2 min. Mortgage line: 9 min. Payments line: 6 min. Savings line: 3 min. The longest average phone wait time in November 2026 was on the mortgage line (9 min); the shortest was on the fraud line (2 min)."
+  }
+}
